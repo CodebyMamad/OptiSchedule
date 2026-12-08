@@ -1,6 +1,6 @@
 # OptiSchedule
 
-**Release candidate v1.0.0-rc.1** — final release gates pending.
+**Version 1.0.0** — local resource-constrained scheduling application. See [release verification](RELEASE_STATUS.md) for evidence and limitations.
 
 A local resource-constrained project scheduling application for nonpreemptive activities, renewable resources, and precedence constraints. It combines a deterministic serial scheduling heuristic with the CP-SAT solver from Google OR-Tools, and checks each returned schedule against resource and precedence constraints.
 
@@ -38,6 +38,7 @@ The verified development environment is Windows with Python 3.13.5. From the sou
 ```powershell
 py -3.13 -m venv .venv
 $python = ".\.venv\Scripts\python.exe"
+& $python -m pip install --upgrade "pip>=26.3"
 & $python -m pip install -r requirements-windows-verified.txt
 & $python -m pip check
 & $python -m dashboard
@@ -74,7 +75,7 @@ The output folders must not already exist. Reload the benchmark tab to see local
 
 ### Release verification
 
-`python release_tools/run_required_tests.py` rejects skipped tests. CI also runs HTTP and Node tests and a dependency vulnerability audit. Real browser acceptance is optional to run locally: `python -m pip install playwright`, `python -m playwright install chromium`, `python tests/browser_smoke.py`. See `RELEASE_STATUS.md` for outstanding gates.
+`python release_tools/run_required_tests.py` rejects skipped tests. CI also runs HTTP and Node tests and a dependency vulnerability audit. Real browser acceptance is optional to run locally: `python -m pip install playwright`, `python -m playwright install chromium`, `python tests/browser_smoke.py`. See `RELEASE_STATUS.md` for the recorded verification results and remaining limitations. The release manifest covers tracked files other than the manifest itself.
 
 ## Scope and limitations
 

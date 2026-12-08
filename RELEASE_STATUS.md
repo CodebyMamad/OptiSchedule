@@ -1,28 +1,33 @@
-# Release status — v1.0.0-rc.1
+# Release verification — v1.0.0
 
-This is a candidate, not a signed-off v1.0.0 release. MIT and the public-source distribution were approved by the maintainer. The previous v0.4 Windows acceptance and historical benchmark remain separate from candidate testing.
+## Evidence recorded on 2026-12-08
 
-## Changes
+The release candidate was accepted on Windows and the initial GitHub-hosted Windows verification job passed in 2m 26s (commit `c6f2b1b1ef74649880030a47bd74e1a3832d519d`, run #1). The final release commit must pass its own CI before tagging or public publication. This document does not assert that a subsequent CI run has already passed.
 
-- The public benchmark viewer reads local runner output rather than a private evidence ZIP, with explicit missing/incomplete-data errors.
-- Public transport tests use synthetic fixtures; historical results remain unchanged and private. The five-activity test fixture is a deliberately constructed example; its result fixture is synthetic, not an execution receipt.
-- Added release docs, source license, ignored data/output paths and CI with mandatory CP-SAT and vulnerability checks.
-- No solver, validator, benchmark runner or PSPLIB parser changes.
+| Check | Recorded result |
+|---|---|
+| Required Python tests on Windows | 33/33 passed; no skips |
+| Post-pip-upgrade regression | 33/33 passed in 1.698 s |
+| JavaScript logic tests | 13/13 passed in local preparation; CI step passed |
+| HTTP integration | Passed on Windows and initial CI |
+| Manual Firefox acceptance | Solver comparison, custom project, missing benchmark handling passed |
+| v0.4 import reset | Both project/result import procedures showed NOT RUN, empty charts, and correct subsequent solve; screenshots and operator procedure retained privately |
+| CSV export guard | Manual Firefox test with activity ID `=1+1` displayed the expected blocking message; no comprehensive spreadsheet security assessment |
+| Dependency audit | Initial scan reported six distinct pip advisories (12 entries); pip upgraded from 25.1.1 to 26.3; subsequent scan reported zero known vulnerabilities across ten installed packages |
+| GitHub CI | Initial candidate job passed, including pinned runtime requirements audit (not an audit of the entire runner) |
 
-## Outstanding gates
+The three GitHub Actions references in this release source are pinned to full commit SHAs resolved from their v6 tags. The first successful CI used mutable tags, so the pinned workflow requires a new successful run. The Windows runner image, Node major version and audit tool are not fully pinned. The CI workflow does not run a real browser. The Playwright browser script is supplied but was not executed in the recorded CI.
 
-- Real Windows candidate test run with OR-Tools, browser acceptance, and dependency vulnerability scan.
-- GitHub CI execution and review of mutable action tags / pin immutable SHAs before final release.
-- Browser CSV formula-like ID rejection has not been manually demonstrated. The pre-existing guard is preserved.
-- No comprehensive security audit. Local server only.
-- Confirm copyright notice holder wording before final release; generic project contributor notice used instead of guessing a legal name.
-- Prior v0.4 import reset screenshot receipt is pending visual verification; test is automated in the candidate browser script.
+## Historical benchmark and preservation
 
-## Candidate checks executed locally
+The original PSPLIB J30 evaluation remains distinct from release testing: 480 instances, 960 full-run schedules independently checked, plus 20 pilot schedules. CP-SAT matched 479/480 reference values and reported OPTIMAL on 475/480 instances. The remaining feasible result of 68 versus reference 67 is retained. No benchmark rerun is claimed. The candidate reader matched all 980 historical rows during private compatibility testing. Solver, independent validator, benchmark runner and parser were preserved from v0.4 without changes.
 
-- Frozen v0.4 archive SHA-256 and 76 manifest entries verified. All six `optischedule` modules, benchmark runner and independent auditor are byte-identical.
-- Python: 33 discovered, 32 passed, one CP-SAT test skipped (OR-Tools unavailable in this execution environment). Strict gate correctly returned 1.
-- Node: 13/13 passed, including stale-result invalidation with DOM doubles (not a browser).
-- HTTP: passed serial execution, missing dependency rejection, missing benchmark response, synthetic benchmark transport, negative input and origin/host tests.
-- Local reader: all 960 full and 20 pilot historical rows matched the private archive exactly, using temporary directories; no benchmark rerun.
-- YAML parsed locally; Python source parsed. CI, browser smoke and vulnerability scan have not run.
+During candidate preparation, 32 of 33 Python tests passed and one CP-SAT test was skipped because OR-Tools was absent in the preparation environment; the strict gate correctly failed. Subsequent real Windows runs passed all 33. Historical evidence, negative findings, and raw audit reports are retained privately. Public transport tests use synthetic fixtures, not historical run receipts.
+
+## Scope and release constraints
+
+- Local loopback application only; no comprehensive security audit or guarantee of security. A clean vulnerability scan is point-in-time evidence.
+- No PSPLIB raw data, reference tables, or detailed historical schedules are redistributed; their redistribution permission was not established.
+- Third-party license declarations are summarized in THIRD_PARTY.md; this is not an exhaustive legal review. Project-owned material uses MIT with the generic project contributor notice.
+- Narrow browser windows can wrap the OPTIMAL label and require horizontal chart scrolling.
+- The release update changes documentation, the visible version label, and action references; it does not alter scheduling algorithms or historical results.

@@ -1,4 +1,4 @@
-# Portfolio listing draft — release candidate
+# OptiSchedule — portfolio description
 
 **Title:** OptiSchedule — Resource-Constrained Scheduling & Optimization Engine
 
@@ -6,4 +6,4 @@
 
 **Skills:** Python, algorithm implementation, constraint programming, operations research, data analysis, software testing, JavaScript, technical documentation.
 
-**Evidence:** Actual application screenshots; benchmark methodology and limits are described in the README. The screenshots and benchmark are from the verified pre-release development version. The candidate is awaiting final release checks; no public repository URL exists yet.
+**Evidence:** Actual application screenshots; benchmark methodology and limits are described in the README. The screenshots and benchmark are from the verified pre-release development version. The release candidate also passed local Windows acceptance and a GitHub-hosted Windows CI run. Source repository: https://github.com/CodebyMamad/OptiSchedule (access depends on repository visibility).
