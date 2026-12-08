@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+local_benchmarks/
+evidence/
+browser_evidence/
+private_review/
+*.log
+*.zip
+j30opt.sm
+*.sm
+benchmark_selection*.csv
+schedule*.csv
+schedule_result*.json
+/dependency_metadata_windows.json

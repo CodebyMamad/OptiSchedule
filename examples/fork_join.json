@@ -1,0 +1,9 @@
+{
+  "capacities": [3, 2],
+  "tasks": [
+    {"id": "A", "duration": 2, "demands": [1, 1]},
+    {"id": "B", "duration": 4, "demands": [2, 1], "predecessors": ["A"]},
+    {"id": "C", "duration": 3, "demands": [2, 1], "predecessors": ["A"]},
+    {"id": "D", "duration": 2, "demands": [1, 1], "predecessors": ["B", "C"]}
+  ]
+}

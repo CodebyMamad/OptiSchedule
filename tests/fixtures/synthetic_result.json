@@ -1,0 +1,72 @@
+{
+  "capacities": [
+    3,
+    2
+  ],
+  "activities": [
+    {
+      "id": "A",
+      "duration": 4,
+      "demands": [
+        2,
+        1
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "B",
+      "duration": 3,
+      "demands": [
+        1,
+        1
+      ],
+      "predecessors": []
+    },
+    {
+      "id": "C",
+      "duration": 5,
+      "demands": [
+        2,
+        2
+      ],
+      "predecessors": [
+        "A"
+      ]
+    },
+    {
+      "id": "D",
+      "duration": 2,
+      "demands": [
+        1,
+        1
+      ],
+      "predecessors": [
+        "B"
+      ]
+    },
+    {
+      "id": "E",
+      "duration": 3,
+      "demands": [
+        2,
+        1
+      ],
+      "predecessors": [
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "status": "OPTIMAL",
+  "makespan": 13,
+  "analytical_lower_bound": 12,
+  "solver_bound": 13,
+  "checked_feasible": true,
+  "starts": {
+    "A": 0,
+    "B": 0,
+    "C": 5,
+    "D": 3,
+    "E": 10
+  }
+}
